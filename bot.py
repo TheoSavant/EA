@@ -10,7 +10,9 @@ import numpy as np
 import openai
 
 # --- CONFIG ---
-
+DISCORD_TOKEN = "TOKEN"
+OPENAI_API_KEY = "API"
+openai.api_key = OPENAI_API_KEY
 
 # --- Initialize ---
 bot = commands.Bot(command_prefix="!")
