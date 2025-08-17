@@ -1,0 +1,8 @@
+python-nmap
+paramiko
+requests
+pandas
+jinja2
+openpyxl
+packaging
+schedule
