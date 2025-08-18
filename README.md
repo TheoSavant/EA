@@ -1,97 +1,118 @@
-A Discord bot that answers questions from YouTube video transcripts using OpenAI GPT. The bot fetches transcripts, performs semantic search using embeddings, and provides accurate answers in real-time.
+🎙️ Discord AI Video Q&A Bot
 
-Features
+This is a Discord bot that can:
+- Fetch and process **YouTube transcripts**.
+- Fall back to **OpenAI Whisper** for transcription when transcripts aren’t available.
+- Use **FAISS + Sentence Transformers** to chunk, embed, and search transcript text.
+- Query **OpenAI GPT models** to answer user questions based only on the video content.
 
-Fetch YouTube video transcripts automatically.
+---
 
-Break transcripts into chunks for efficient processing.
+## 🚀 Features
+- `!ask <YouTube URL> <question>` → Bot will fetch transcript, process it, and return an AI-generated answer.
+- Automatically falls back to Whisper if no transcript exists.
+- Uses FAISS for fast similarity search.
+- Embedding model: `all-MiniLM-L6-v2`.
 
-Semantic search with FAISS embeddings to find relevant content.
+---
 
-Answers user questions using OpenAI GPT.
+## 🛠️ Requirements
 
-Modular Python code with easy-to-add commands.
+Python 3.9+ recommended.  
+Install dependencies via:
 
-Optional keep-alive server for 24/7 uptime (Replit + UptimeRobot).
+```bash
+pip install -r requirements.txt
+Dependencies (requirements.txt):
 
-Technologies Used
+ini
+Copy
+Edit
+discord.py==2.6.1
+youtube-transcript-api==1.2.2
+openai==1.29.0
+sentence-transformers==2.2.2
+faiss-cpu==1.7.4
+numpy==1.25.2
+openai-whisper==20230314
+yt-dlp==2023.8.8
+You’ll also need ffmpeg installed on your system for Whisper + yt-dlp.
 
-Python 3.10+
+⚙️ Setup
+Clone this repository:
 
-discord.py — Discord bot framework
+bash
+Copy
+Edit
+git clone https://github.com/your-username/discord-ai-video-bot.git
+cd discord-ai-video-bot
+Install dependencies:
 
-youtube-transcript-api — Fetch video transcripts
+bash
+Copy
+Edit
+pip install -r requirements.txt
+Create a .env file or edit config section in the script with your tokens:
 
-OpenAI GPT API — Natural language processing
-
-Sentence Transformers — Text embeddings
-
-FAISS — Vector similarity search
-
-Flask (optional) — Keep-alive server for cloud deployment
-
-Setup (Windows)
-
-Clone the repository or download the project folder.
-
-Open Command Prompt in the project folder.
-
-Create a virtual environment:
-
-python -m venv venv
-
-
-Activate the virtual environment:
-
-venv\Scripts\activate
-
-
-Upgrade pip and install dependencies:
-
-python -m pip install --upgrade pip
-pip install discord.py youtube-transcript-api openai sentence-transformers faiss-cpu numpy
-
-
-Set your API keys (replace with your actual tokens):
-
-set DISCORD_TOKEN=your_discord_bot_token
-set OPENAI_API_KEY=your_openai_api_key
-
-
+ini
+Copy
+Edit
+DISCORD_TOKEN=your_discord_bot_token
+OPENAI_API_KEY=your_openai_api_key
 Run the bot:
 
+bash
+Copy
+Edit
 python bot.py
+▶️ Usage
+In Discord, type:
 
-Usage
-
-In your Discord server, type the command:
-
-!ask [YouTube URL] [Your Question]
-
-
+text
+Copy
+Edit
+!ask <YouTube link> <your question>
 Example:
 
-!ask https://www.youtube.com/watch?v=dQw4w9WgXcQ What is this video about?
+text
+Copy
+Edit
+!ask https://www.youtube.com/watch?v=dQw4w9WgXcQ What is the main idea of this video?
+The bot will:
 
+Fetch transcript (if available).
 
-The bot will fetch the transcript, find relevant chunks, ask GPT, and respond in chat.
+Otherwise transcribe audio with Whisper.
 
-Optional: 24/7 Uptime (Free)
+Search relevant transcript chunks.
 
-Deploy on Replit.
+Query GPT with context.
 
-Add a small Flask web server (keep_alive.py) to bot.py.
+Reply with an answer.
 
-Ping the Replit URL using UptimeRobot every 5 minutes.
+⚠️ Notes
+First transcription with Whisper may take a while (depends on video length + hardware).
 
-This keeps your bot online continuously without keeping your PC running.
+Ensure you have at least a few GB of free disk space since yt-dlp + Whisper create temp audio files.
 
-Future Enhancements
+If you want GPU acceleration for Whisper, install faiss-gpu and torch with CUDA.
 
-Add commands like !summary, !keywords, or !multi-video-search.
+🧠 Tech Stack
+discord.py
 
-Cache transcripts to reduce API calls.
+YouTube Transcript API
 
-Deploy on free cloud platforms (Railway, Render) for permanent uptime.
+SentenceTransformers
 
-Add error handling for missing transcripts or invalid URLs.
+FAISS
+
+OpenAI Whisper
+
+yt-dlp
+
+📜 License
+MIT License. Feel free to fork, improve, and share.
+
+pgsql
+Copy
+Edit
