@@ -8,7 +8,8 @@ REM --- Activate your virtual environment ---
 call venv\Scripts\activate.bat
 
 REM --- Run the bot ---
-python Ea.py
+python bot.py
 
 REM --- Keep window open ---
 pause
+
