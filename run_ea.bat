@@ -1,6 +1,6 @@
 @echo off
 REM --- Change to your project directory ---
-cd /d C:\Users\User\Downloads\EA
+cd /d folder directory
 
 color 6 
 
@@ -12,4 +12,5 @@ python bot.py
 
 REM --- Keep window open ---
 pause
+
 
