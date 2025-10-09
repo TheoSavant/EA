@@ -1,0 +1,16 @@
+-- Table for metadata
+CREATE TABLE IF NOT EXISTS public.video_metadata (
+    video_id text PRIMARY KEY,
+    metadata jsonb,
+    created_at timestamp DEFAULT now()
+);
+
+-- Table for video chunks
+CREATE TABLE IF NOT EXISTS public.video_chunks (
+    video_id text REFERENCES public.video_metadata(video_id),
+    chunk_id int,
+    text text,
+    vector float8[],
+    created_at timestamp DEFAULT now(),
+    PRIMARY KEY(video_id, chunk_id)
+);
